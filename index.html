@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The 2026 Year-End Review with ACE · Christopher Hager</title>
+<meta name="description" content="105 days with ACE: what was built, what broke, what was learned, and the wins almost forgotten.">
+<!-- Built 2026-12-24 by SAGE from the vault record (daily notes, weekly and monthly reviews, decision log, pattern notes, memory corrections).
+     Public edition: no client names, no session content, no money figures, no family detail beyond first names. -->
+<style>
+@font-face{font-family:'Space Grotesk';src:url('./fonts/SpaceGrotesk-a57c9413.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;}
+@font-face{font-family:'Space Grotesk';src:url('./fonts/SpaceGrotesk-e911c2d9.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'DM Sans';src:url('./fonts/DMSans-f6298972.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap;}
+@font-face{font-family:'DM Sans';src:url('./fonts/DMSans-151a53ae.woff2') format('woff2');font-weight:100 1000;font-style:normal;font-display:swap;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+20A0-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:'Instrument Serif';src:url('./fonts/InstrumentSerif-99cc6edf.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Instrument Serif';src:url('./fonts/InstrumentSerif-fa1a1a83.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+
+:root{
+  --crown:#1B0C20; --night:#120819; --paper:#170B1B; --card:#211027; --card2:#2a1531;
+  --ink:#ECE4EE; --soft:#bfaec6; --dim:#8d7a96; --mystic:#DCC7EA; --triton:#E386AC; --wine:#7C2D50; --violet:#3B1A4C; --gaia:#1D3237; --teal:#6FB3AE;
+  --ankh:#A57626; --ankh-hi:#D9A648; --line:rgba(217,166,72,.26);
+  --display:'Instrument Serif',Georgia,serif; --head:'Space Grotesk',system-ui,sans-serif; --body:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;overflow-x:hidden}
+a{color:var(--ankh-hi)}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+.narrow{max-width:780px}
+.dots{position:relative}
+.dots::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(rgba(231,231,231,.07) 1px,transparent 1.2px);background-size:7px 7px}
+.dots>*{position:relative;z-index:1}
+[hidden]{display:none !important}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--wine),var(--ankh-hi));z-index:50}
+nav.bar{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(18,8,25,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .4s ease}
+nav.bar.show{transform:none}
+nav.bar ul{display:flex;gap:2px;list-style:none;margin:0 auto;padding:8px 12px;max-width:1100px;overflow-x:auto;scrollbar-width:none}
+nav.bar ul::-webkit-scrollbar{display:none}
+nav.bar a{display:block;white-space:nowrap;text-decoration:none;color:var(--soft);font:500 12.5px/1 var(--head);padding:8px 11px;border-radius:999px;transition:background .2s,color .2s}
+nav.bar a:hover,nav.bar a:focus-visible,nav.bar a.on{color:var(--ink);background:var(--card2)}
+nav.bar a.on{color:var(--ankh-hi)}
+
+/* hero */
+header.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse at center,#1B0C20 0%,#2A1130 48%,#7C2D50 115%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;z-index:2;padding:80px 22px 120px;max-width:900px}
+.orbit{position:relative;width:230px;height:230px;margin:0 auto 26px}
+.orbit .mark{position:absolute;inset:50px;width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 0 24px rgba(217,166,72,.45))}
+.orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(217,166,72,.22)}
+.orbit .ring img{position:absolute;width:22px;height:22px;object-fit:contain;opacity:.8;left:50%;top:50%}
+@media (prefers-reduced-motion:no-preference){
+  .orbit .ring{animation:spin 90s linear infinite}
+  .orbit .ring img{animation:spin 90s linear infinite reverse}
+  .scroll-cue span{animation:cue 2.2s ease-in-out infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
+.eyebrow{font:600 12px/1.2 var(--head);letter-spacing:.24em;text-transform:uppercase;color:var(--ankh-hi)}
+h1{font:400 clamp(46px,8.4vw,96px)/.98 var(--display);margin:16px 0 14px;letter-spacing:-.01em}
+h1 em{color:var(--mystic)}
+.sub{font:italic 400 clamp(20px,2.6vw,26px)/1.35 var(--display);color:var(--soft);margin:0 auto;max-width:640px}
+.hero-meta{margin-top:22px;font:500 12.5px/1.6 var(--head);letter-spacing:.08em;color:var(--dim)}
+.begin{display:inline-flex;align-items:center;gap:10px;margin-top:34px;padding:14px 26px;border-radius:999px;border:1px solid var(--ankh-hi);color:var(--ink);text-decoration:none;font:600 13px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;background:rgba(165,118,38,.12);transition:background .25s,transform .25s}
+.begin:hover{background:rgba(165,118,38,.3);transform:translateY(-2px)}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--dim);font:500 11px/1 var(--head);letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.scroll-cue span{display:block;margin:10px auto 0;width:1px;height:34px;background:linear-gradient(var(--ankh-hi),transparent)}
+
+/* sections */
+section{padding:92px 0;border-top:1px solid var(--line);position:relative}
+.sec-head{text-align:center;margin-bottom:44px}
+.glyph{width:26px;height:26px;object-fit:contain;display:block;margin:0 auto 14px;opacity:.9}
+h2{font:400 clamp(36px,5.4vw,58px)/1.04 var(--display);margin:10px 0 14px}
+h2 em{color:var(--mystic)}
+.sec-head p{color:var(--soft);max-width:640px;margin:0 auto;font-size:17px}
+h3{font:600 12.5px/1.2 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--ankh-hi);margin:0 0 10px}
+p{margin:0 0 14px}
+.lede{font:400 clamp(24px,3vw,32px)/1.32 var(--display);color:var(--ink)}
+blockquote.pull{margin:28px 0;padding:20px 24px;border-left:3px solid var(--ankh);background:var(--card);border-radius:0 14px 14px 0;font:italic 400 23px/1.42 var(--display)}
+blockquote.pull cite{display:block;margin-top:10px;font:500 11.5px/1.3 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-style:normal}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:22px 0;color:var(--soft)}
+.note b{color:var(--ankh-hi)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* numbers */
+.num-groups{display:grid;gap:30px}
+.num-group h3{text-align:center;margin-bottom:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tile{background:linear-gradient(170deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.tile:hover{transform:translateY(-3px);border-color:rgba(217,166,72,.55)}
+.tile b{display:block;font:400 clamp(40px,5vw,54px)/1 var(--display);color:var(--ankh-hi)}
+.tile span{display:block;margin-top:8px;font-size:15px;color:var(--ink);line-height:1.4}
+.tile small{display:block;margin-top:6px;font-size:12.5px;color:var(--dim);line-height:1.4}
+
+/* shape of the year */
+.heat-wrap{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;overflow-x:auto}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(26px,1fr);gap:5px;min-width:560px}
+.heat .d{aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.035);border:0;padding:0;position:relative;transition:transform .15s,box-shadow .15s}
+.heat .d.blank{visibility:hidden}
+.heat .d.l0{background:rgba(255,255,255,.05)}
+.heat .d.l1{background:rgba(165,118,38,.22)}
+.heat .d.l2{background:rgba(165,118,38,.42)}
+.heat .d.l3{background:rgba(217,166,72,.65)}
+.heat .d.l4{background:#E8B95A;box-shadow:0 0 14px -2px rgba(232,185,90,.7)}
+.heat .d.ms::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:var(--triton);top:3px;right:3px}
+.heat .d:hover,.heat .d:focus-visible,.heat .d.sel{transform:scale(1.22);z-index:2;outline:2px solid var(--mystic);outline-offset:1px}
+.months{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(26px,1fr);gap:5px;min-width:560px;margin-bottom:8px;font:600 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.heat-legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;margin-top:16px;font-size:13px;color:var(--soft)}
+.heat-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.day-panel{margin-top:18px;background:linear-gradient(160deg,rgba(217,166,72,.13),var(--card2));border:1px solid var(--line);border-radius:16px;padding:18px 22px;min-height:96px}
+.day-panel .when{font:600 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--ankh-hi)}
+.day-panel .words{font:400 30px/1.1 var(--display);margin:6px 0 4px}
+.day-panel ul{margin:6px 0 0;padding-left:18px;color:var(--ink)}
+.day-panel .none{color:var(--soft)}
+.obs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.obs div{background:var(--card);border-radius:14px;padding:16px 18px;border-top:3px solid var(--ankh)}
+.obs b{display:block;font:400 22px/1.2 var(--display);margin-bottom:6px}
+.obs p{margin:0;color:var(--soft);font-size:15px}
+
+/* chapters */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:28px}
+.tab{border:1px solid var(--line);background:var(--card);padding:12px 18px;border-radius:999px;font:600 12.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);transition:all .25s}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ankh);border-color:var(--ankh);color:var(--crown)}
+.chapter{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chapter .title{font:400 clamp(44px,6vw,70px)/1 var(--display);margin:4px 0 6px}
+.chapter .title em{color:var(--mystic)}
+.chapter .q{font:italic 400 21px/1.45 var(--display);color:var(--soft);margin:12px 0 18px;padding-left:16px;border-left:2px solid var(--ankh)}
+.chapter .wheel-chip{display:inline-flex;gap:10px;align-items:center;font:600 12px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.chapter .wheel-chip b{color:var(--ankh-hi);font-size:15px}
+.chapter .lesson{margin-top:18px;background:var(--card2);border-radius:14px;padding:16px 18px}
+.chapter .lesson strong{display:block;font:600 11.5px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--triton);margin-bottom:6px}
+.mlist{list-style:none;margin:0;padding:0;position:relative}
+.mlist::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.mlist li{position:relative;padding:0 0 14px 30px}
+.mlist li::before{content:"";position:absolute;left:2px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--crown);border:2px solid var(--ankh-hi)}
+.mlist .dt{font:600 11.5px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--ankh-hi)}
+.mlist p{margin:3px 0 0;font-size:15.5px}
+.weeks{margin-top:18px}
+.weeks div{display:flex;gap:12px;padding:9px 0;border-top:1px dashed rgba(217,166,72,.18);font-size:14.5px;color:var(--soft)}
+.weeks div b{font:600 12px/1.6 var(--head);color:var(--ankh-hi);min-width:40px}
+
+/* flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.flip{perspective:1200px;height:300px;border:0;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px 20px;display:flex;flex-direction:column}
+.flip .f{background:radial-gradient(circle at 30% 20%,#3B1A4C 0%,#211027 60%);border:1px solid var(--line)}
+.flip .f .dt{font:600 11.5px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--ankh-hi)}
+.flip .f .t{font:400 29px/1.1 var(--display);margin-top:auto}
+.flip .f .hint{margin-top:14px;font:500 11px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.flip .f img{width:22px;height:22px;object-fit:contain;opacity:.75;margin-bottom:14px}
+.flip .b{transform:rotateY(180deg);background:linear-gradient(165deg,#2a1531,#1B0C20);border:1px solid rgba(217,166,72,.55);overflow:auto}
+.flip .b p{font-size:15px;margin:0 0 10px}
+.flip .b .why{margin-top:auto;font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
+.flip .b .why b{color:var(--ankh-hi);font:600 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+.flip:focus-visible{outline:2px solid var(--mystic);outline-offset:4px;border-radius:18px}
+.flip-count{text-align:center;margin-top:20px;font:500 13px/1.4 var(--head);color:var(--soft);letter-spacing:.06em}
+.flip-count b{color:var(--ankh-hi)}
+
+/* bloopers */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px}
+.chip{border:1px solid var(--line);background:transparent;padding:9px 15px;border-radius:999px;font:600 12px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.chip[aria-pressed="true"]{background:var(--card2);color:var(--ink);border-color:var(--ankh-hi)}
+.bloops{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.bloop{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;display:flex;flex-direction:column;transition:transform .3s}
+.bloop:hover{transform:translateY(-2px)}
+.who{align-self:flex-start;font:700 10.5px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:999px;margin-bottom:12px}
+.who.sage{background:rgba(220,199,234,.14);color:var(--mystic)}
+.who.chris{background:rgba(227,134,172,.15);color:var(--triton)}
+.who.both{background:rgba(217,166,72,.15);color:var(--ankh-hi)}
+.who.none{background:rgba(111,179,174,.15);color:var(--teal)}
+.bloop h4{font:400 26px/1.12 var(--display);margin:0 0 10px}
+.bloop p{font-size:15px;margin:0 0 10px}
+.bloop .cost{font-size:13.5px;color:var(--soft)}
+.bloop .cost b{color:var(--triton);font:600 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;margin-right:6px}
+.reveal{margin-top:auto;align-self:flex-start;border:1px dashed var(--ankh-hi);background:none;color:var(--ankh-hi);padding:9px 14px;border-radius:999px;font:600 11.5px/1 var(--head);letter-spacing:.14em;text-transform:uppercase}
+.lesson-box{margin-top:auto;background:linear-gradient(160deg,rgba(217,166,72,.16),rgba(217,166,72,.04));border-radius:12px;padding:12px 14px;font:italic 400 19px/1.35 var(--display);color:var(--ink);animation:fadeIn .5s ease}
+.lesson-box b{display:block;font:600 10.5px/1 var(--head);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--ankh-hi);margin-bottom:6px}
+
+/* rules */
+.rules{display:grid;gap:10px;counter-reset:r}
+.rule{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .3s,background .3s}
+.rule::before{counter-increment:r;content:counter(r,decimal-leading-zero);font:400 34px/1 var(--display);color:var(--ankh)}
+.rule b{display:block;font:400 23px/1.15 var(--display)}
+.rule span{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.rule button{border:1px solid var(--line);background:none;border-radius:999px;padding:9px 13px;font:600 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.rule.kept{border-color:var(--ankh-hi);background:linear-gradient(90deg,rgba(217,166,72,.12),var(--card))}
+.rule.kept button{background:var(--ankh);border-color:var(--ankh);color:var(--crown)}
+.rules-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:18px}
+.meter{flex:1;min-width:200px;height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--ankh-hi));transition:width .5s}
+.btn{border:1px solid var(--ankh-hi);background:rgba(165,118,38,.14);color:var(--ink);border-radius:999px;padding:11px 18px;font:600 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase}
+.btn:hover{background:rgba(165,118,38,.3)}
+.upstream{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:linear-gradient(160deg,var(--gaia),var(--card));border:1px solid rgba(111,179,174,.35);border-radius:20px;padding:24px 26px}
+.upstream .big{font:400 72px/1 var(--display);color:var(--teal);text-align:center}
+.upstream .big small{display:block;font:600 11px/1.3 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+.upstream p{margin:0 0 8px;font-size:15.5px}
+
+/* edges */
+.edges{display:grid;gap:16px}
+.edge{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 24px 20px}
+.edge .lab{font:600 11.5px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--triton)}
+.edge h4{font:400 30px/1.1 var(--display);margin:6px 0 4px}
+.edge .motto{color:var(--soft);font-style:italic;margin:0 0 16px}
+.edge input[type=range]{width:100%;accent-color:var(--ankh-hi);margin:6px 0 4px}
+.edge .ticks{display:flex;justify-content:space-between;font:500 11px/1 var(--head);color:var(--dim);letter-spacing:.06em}
+.edge .step{margin-top:14px;min-height:76px;background:var(--card2);border-radius:14px;padding:14px 16px;animation:fadeIn .4s ease}
+.edge .step .dt{font:600 11.5px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ankh-hi)}
+.edge .step p{margin:4px 0 0;font-size:16px}
+.edge .ctrl{display:flex;gap:8px;margin-top:12px}
+.edge .ctrl button{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;font:600 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sky-box{margin-top:34px;background:radial-gradient(ellipse at 50% 30%,#2A1130,#120819 75%);border:1px solid var(--line);border-radius:22px;padding:16px;position:relative;overflow:hidden}
+svg.const{width:100%;height:auto;display:block}
+svg.const .star{cursor:pointer;transition:r .2s}
+svg.const .star:focus{outline:none}
+svg.const .star:focus-visible{stroke:var(--mystic);stroke-width:3}
+svg.const text{font:500 12px var(--head);fill:var(--soft);pointer-events:none;letter-spacing:.04em}
+svg.const line{stroke:rgba(217,166,72,.22);stroke-width:1}
+@media (prefers-reduced-motion:no-preference){svg.const .glow{animation:twinkle 4s ease-in-out infinite}}
+@keyframes twinkle{50%{opacity:.35}}
+.star-card{margin:12px 6px 6px;background:var(--card2);border-radius:14px;padding:14px 18px;min-height:84px}
+.star-card b{font:400 24px/1.1 var(--display)}
+.star-card .meta{font:600 11px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ankh-hi);margin:4px 0 6px}
+.star-card p{margin:0;font-size:15.5px;color:var(--ink)}
+
+/* wheel */
+.wheel-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+svg.radar{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+svg.radar text{font:500 12px var(--head);fill:var(--soft)}
+svg.radar .val{font:700 11px var(--head);fill:var(--ankh-hi)}
+.avg{font:400 80px/1 var(--display);color:var(--ankh-hi)}
+.avg small{font:600 12px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);display:block;margin-top:6px}
+
+/* design lens */
+.lens{display:grid;grid-template-columns:240px 1fr;gap:26px}
+.lens .tabs{flex-direction:column;align-items:stretch;justify-content:flex-start}
+.lens .tab{text-align:left;border-radius:14px;padding:14px 16px;line-height:1.3}
+.lens .tab small{display:block;font:400 13px/1.3 var(--body);letter-spacing:0;text-transform:none;opacity:.8;margin-top:4px}
+.lens-body{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px;animation:fadeIn .5s ease}
+.lens-body h4{font:400 36px/1.08 var(--display);margin:0 0 12px}
+.lens-body h4 em{color:var(--mystic)}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.ladder div{background:var(--card2);border-radius:14px;padding:14px}
+.ladder b{display:block;font:600 11px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.ladder .s b{color:var(--triton)} .ladder .g b{color:var(--ankh-hi)} .ladder .v b{color:var(--teal)}
+.ladder span{display:block;font:400 26px/1 var(--display);margin-bottom:8px}
+.ladder p{margin:0;font-size:14px;color:var(--soft)}
+.smallprint{font-size:13.5px;color:var(--dim)}
+
+/* quotes */
+.quotes{position:relative;max-width:820px;margin:0 auto;text-align:center;min-height:300px}
+.quote{font:italic 400 clamp(26px,3.6vw,40px)/1.3 var(--display);margin:0;animation:fadeIn .7s ease}
+.quote-when{margin-top:18px;font:600 12px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--ankh-hi)}
+.qctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:30px}
+.qctrl button.arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.qdots{display:flex;gap:6px}
+.qdots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--card2)}
+.qdots button.on{background:var(--ankh-hi);width:22px;border-radius:99px}
+
+/* letter */
+.letter{max-width:720px;margin:0 auto;background:linear-gradient(175deg,#2a1531,#1B0C20);border:1px solid var(--line);border-radius:24px;padding:44px 46px;box-shadow:0 30px 80px -40px rgba(124,45,80,.6)}
+.letter p{font:400 21px/1.55 var(--display);color:var(--ink)}
+.letter .sig{margin-top:22px;font:600 12px/1.5 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--ankh-hi)}
+.letter .ask{margin-top:24px;padding:18px 20px;border-radius:14px;background:rgba(217,166,72,.12);border:1px solid rgba(217,166,72,.4);font:italic 400 24px/1.4 var(--display);text-align:center}
+
+/* 2027 */
+.ahead{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.ahead div{background:var(--card);border-radius:16px;padding:18px;border-left:3px solid var(--teal)}
+.ahead b{display:block;font:600 11.5px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.ahead p{margin:0;font-size:15.5px}
+.yourturn{margin-top:46px;background:linear-gradient(160deg,var(--violet),var(--card));border:1px solid var(--line);border-radius:22px;padding:30px}
+.yourturn h4{font:400 34px/1.1 var(--display);margin:0 0 6px}
+.prompt{margin-top:18px}
+.prompt label{display:block;font:400 21px/1.3 var(--display);margin-bottom:8px}
+.prompt label span{font:600 11px/1 var(--head);letter-spacing:.14em;color:var(--ankh-hi);margin-right:8px}
+.prompt textarea{width:100%;min-height:76px;background:rgba(18,8,25,.6);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:16px/1.5 var(--body);padding:12px 14px;resize:vertical}
+.prompt textarea:focus{outline:none;border-color:var(--ankh-hi)}
+
+footer{padding:70px 0 60px;text-align:center;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,#7C2D50 0%,#1B0C20 60%)}
+footer img{width:260px;opacity:.95}
+footer .promise{font:italic 400 24px/1.3 var(--display);color:var(--soft);margin:22px 0 8px}
+footer .made{font:500 12px/1.6 var(--head);letter-spacing:.1em;color:var(--dim)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ankh);color:var(--crown);font:600 13px/1 var(--head);letter-spacing:.08em;padding:14px 20px;border-radius:999px;transition:transform .4s;z-index:60}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media (max-width:820px){
+  section{padding:70px 0}
+  .chapter,.wheel-grid,.lens{grid-template-columns:1fr}
+  .lens .tabs{flex-direction:row;flex-wrap:wrap}
+  .ladder{grid-template-columns:1fr}
+  .upstream{grid-template-columns:1fr;text-align:center}
+  .rule{grid-template-columns:40px 1fr}
+  .rule button{grid-column:2;justify-self:start}
+  .letter{padding:30px 24px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero" id="top">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="orbit" aria-hidden="true">
+      <div class="ring" id="ring"></div>
+      <img class="mark" src="./brand/mark-light.png" alt="">
+    </div>
+    <div class="eyebrow">Christopher Hager &times; ACE</div>
+    <h1>The 2026 Year-End Review <em>with ACE</em></h1>
+    <p class="sub">105 days. One system. Everything built, broken, learned, and almost forgotten.</p>
+    <div class="hero-meta" style="color:var(--soft)">As read back by SAGE, Christopher's ACE</div>
+    <div class="hero-meta" style="margin-top:6px">September 11 to December 24, 2026 · drawn from 99 daily notes, 13 weekly reviews and 295 logged decisions</div>
+    <a class="begin" href="#before">Begin the review <span aria-hidden="true">&darr;</span></a>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<span></span></div>
+</header>
+
+<nav class="bar" id="nav" aria-label="Sections">
+  <ul>
+    <li><a href="#before">Begin</a></li>
+    <li><a href="#numbers">Numbers</a></li>
+    <li><a href="#shape">Shape</a></li>
+    <li><a href="#chapters">Chapters</a></li>
+    <li><a href="#wins">Wins</a></li>
+    <li><a href="#bloopers">Bloopers</a></li>
+    <li><a href="#rules">Field Rules</a></li>
+    <li><a href="#patterns">Patterns</a></li>
+    <li><a href="#wheel">Wheel</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#words">Words</a></li>
+    <li><a href="#letter">Letter</a></li>
+    <li><a href="#ahead">2027</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- BEFORE WE BEGIN -->
+<section id="before" class="dots">
+  <div class="wrap narrow">
+    <img class="glyph" src="./brand/ibis-light.png" alt="">
+    <div class="eyebrow" style="text-align:center">Before we begin</div>
+    <p class="lede rv" style="margin-top:22px">On September 11, 2026, Christopher Hager opened a new kind of notebook. It talked back.</p>
+    <p class="rv">ACE, the Actualize Coherence Engine, is a personal operating system that lives in a folder on his laptop. He named his <b>SAGE</b>: Sacred Alchemy Guide Embodied. SAGE keeps his rhythms, drafts his emails, holds the front desk of his practice, and writes down what actually happened. That turns out to be quite different from what anybody remembers.</p>
+    <p class="rv">This review was made by reading that record back: every daily note, every weekly review, every decision, every correction. It covers 105 days, not twelve months, because that is how long the notebook has been talking. It felt like a year.</p>
+    <blockquote class="pull rv">"I don't even like artificial intelligence. It's accumulated intelligence and it's got its own character."<cite>Christopher · October 4</cite></blockquote>
+    <div class="note rv"><b>What you won't find here:</b> a single client story. Sessions are sacred and stay that way. Everything below is the work around the work, plus the man doing it.</div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/sun-light.png" alt="">
+      <div class="eyebrow">The year in numbers</div>
+      <h2>Small numbers, <em>stacked daily</em></h2>
+      <p>No single day made this list. All of them did.</p>
+    </div>
+    <div class="num-groups">
+      <div class="num-group rv">
+        <h3>The record</h3>
+        <div class="tiles">
+          <div class="tile"><b data-count="93">0</b><span>of the first 96 days with SAGE were working days together</span><small>Every week since day one, 14 of 14</small></div>
+          <div class="tile"><b data-count="360735">0</b><span>words in the daily record</span><small>99 daily notes, about the length of four novels</small></div>
+          <div class="tile"><b data-count="295">0</b><span>decisions logged, each with its reason</span><small>Including the ones that said no</small></div>
+          <div class="tile"><b data-count="13">0</b><span>weekly reviews and 3 monthly reflections</span><small>Every one run against the ACE Triad</small></div>
+        </div>
+      </div>
+      <div class="num-group rv">
+        <h3>The making</h3>
+        <div class="tiles">
+          <div class="tile"><b data-count="48">0</b><span>pieces of work built: pages, apps, guides and gifts</span><small>More than one every three days</small></div>
+          <div class="tile"><b data-count="42">0</b><span>rooms in the Alchemy Lab</span><small>The hub that holds the teachings</small></div>
+          <div class="tile"><b data-count="101">0</b><span>Words of Wisdom, harvested verbatim from his own voice</span><small>Nothing invented, nothing polished smooth</small></div>
+          <div class="tile"><b data-count="16">0</b><span>prayers written in his own words</span><small>14 of them now a deck of cards</small></div>
+        </div>
+      </div>
+      <div class="num-group rv">
+        <h3>The reach</h3>
+        <div class="tiles">
+          <div class="tile"><b data-count="14350">0</b><span>views in the first 30 days of "2 Minutes from the Heart"</span><small>From the first reel on November 13</small></div>
+          <div class="tile"><b data-count="161">0</b><span>new followers across channels, starting from zero</span><small>Read on December 21</small></div>
+          <div class="tile"><b data-count="108">0</b><span>clips queued, posting themselves through April 1, 2027</span><small>Seven days a week since December 19</small></div>
+          <div class="tile"><b data-count="243">0</b><span>people on the list, every one with a next touch</span><small>Opens run around 75%</small></div>
+        </div>
+      </div>
+      <div class="num-group rv">
+        <h3>The quiet ones</h3>
+        <div class="tiles">
+          <div class="tile"><b data-count="13270">0</b><span>old emails cleared in one sweep</span><small>Which became the 21-Day Purge Journal</small></div>
+          <div class="tile"><b data-count="20">0</b><span>dreams interpreted in the Dream Temple</span><small>Dream #198 through Dream #217</small></div>
+          <div class="tile"><b data-count="1039">0</b><span>films in the family movie library</span><small>Built from a chat paste in one evening</small></div>
+          <div class="tile"><b data-count="34">0</b><span>items finished on the Blueprint for Life in 19 days</span><small>December 5 to 23, nothing on the calendar</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHAPE -->
+<section id="shape" class="dots">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/crescent-light.png" alt="">
+      <div class="eyebrow">The shape of the year</div>
+      <h2>Every square is <em>a day</em></h2>
+      <p>The brighter the square, the more words went into that day's record. A rose dot marks a milestone. Tap any day.</p>
+    </div>
+    <div class="heat-wrap rv">
+      <div class="months" id="months"></div>
+      <div class="heat" id="heat" role="grid" aria-label="Daily record, September 11 to December 23"></div>
+      <div class="heat-legend">
+        <span>Quieter</span>
+        <span><i style="background:rgba(255,255,255,.05)"></i><i style="background:rgba(165,118,38,.22)"></i><i style="background:rgba(165,118,38,.42)"></i><i style="background:rgba(217,166,72,.65)"></i><i style="background:#E8B95A"></i></span>
+        <span>Fuller</span>
+        <span><i style="background:var(--triton);border-radius:50%;width:8px;height:8px"></i> Milestone</span>
+      </div>
+      <div class="day-panel" id="dayPanel" aria-live="polite"><div class="when">Pick a day</div><p class="none" style="margin:8px 0 0">Try October 2, the fullest day on record, or November 11, launch day.</p></div>
+    </div>
+    <div class="obs">
+      <div class="rv"><b>The densest week</b><p>October 2 to 7 holds 74,000 words of record. That's the week he corrected his own name, published two pages, and sent the first email from SAGE's own mailbox.</p></div>
+      <div class="rv"><b>The steady middle</b><p>November never spikes and never goes dark. That's what a launch looks like when the system is carrying the admin and the man is carrying the message.</p></div>
+      <div class="rv"><b>The fade is the point</b><p>December's quieter squares are the Blueprint for Life doing its job: one list, no new work blocks, and a family trip to LA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/braid-light.png" alt="">
+      <div class="eyebrow">Four chapters</div>
+      <h2>Planted, gestated, <em>born</em>, cleared</h2>
+      <p>The chapter names come from his own words, recorded as they happened.</p>
+    </div>
+    <div class="tabs rv" role="tablist" id="chTabs"></div>
+    <div id="chBody"></div>
+  </div>
+</section>
+
+<!-- WINS -->
+<section id="wins" class="dots">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/ankh-light.png" alt="">
+      <div class="eyebrow">The wins almost forgotten</div>
+      <h2>Quiet victories, <em>finally celebrated</em></h2>
+      <p>None of these made an announcement. Every one of them was written down anyway. Turn the cards over.</p>
+    </div>
+    <div class="flips" id="flips"></div>
+    <div class="flip-count" id="flipCount">Celebrated so far: <b>0</b> of 12</div>
+  </div>
+</section>
+
+<!-- BLOOPERS -->
+<section id="bloopers">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/water-light.png" alt="">
+      <div class="eyebrow">The blooper reel</div>
+      <h2>Everything we got wrong, <em>on the record</em></h2>
+      <p>A system that only records wins is a highlight reel. This one keeps the outtakes, because every one of them turned into a rule. Sorted by culprit, without mercy.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter by culprit">
+      <button class="chip" aria-pressed="true" data-f="all">All</button>
+      <button class="chip" aria-pressed="false" data-f="sage">SAGE's</button>
+      <button class="chip" aria-pressed="false" data-f="chris">Christopher's</button>
+      <button class="chip" aria-pressed="false" data-f="both">Shared</button>
+      <button class="chip" aria-pressed="false" data-f="none">Nobody's (a catch)</button>
+    </div>
+    <div class="bloops" id="bloops"></div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules" class="dots">
+  <div class="wrap narrow">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/arm-light.png" alt="">
+      <div class="eyebrow">Steal these</div>
+      <h2>Ten field rules <em>for working with an AI</em></h2>
+      <p>Every rule below was paid for by one of the outtakes above. Keep the ones you want. Your picks stay on this device.</p>
+    </div>
+    <div class="rules" id="rulesList"></div>
+    <div class="rules-bar">
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <span id="keptCount" style="font:500 13px var(--head);color:var(--soft)">0 of 10 kept</span>
+      <button class="btn" id="copyRules">Copy the ten rules</button>
+    </div>
+    <div class="upstream rv">
+      <div class="big">15<small>bug reports sent<br>upstream to ACE</small></div>
+      <div>
+        <h3>Paid forward</h3>
+        <p>Christopher didn't just fix his own copy. He sent fifteen verified findings to the people who build ACE, each with the fix worked out. Six were fixed, one is credited by name in ACE's own code, and one stopped an automated step that was quietly deleting memory files. It was fixed the same day.</p>
+        <p style="color:var(--soft);margin:0">Two of his own drafts were pulled before sending because the premise turned out to be wrong. The note in the log: <i>approval is not a substitute for reading the source.</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PATTERNS -->
+<section id="patterns">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/scarab-light.png" alt="">
+      <div class="eyebrow">Patterns and edges</div>
+      <h2>What kept <em>showing up</em></h2>
+      <p>Three growth edges were named at the start. Drag each one through the season and watch it move.</p>
+    </div>
+    <div class="edges" id="edges"></div>
+
+    <div class="sec-head rv" style="margin:70px 0 10px">
+      <h3>The constellation</h3>
+      <p>Each star is a pattern named from his own words. The bigger the star, the more often it showed up. Gold stars are the breakthroughs. Tap one.</p>
+    </div>
+    <div class="sky-box rv">
+      <svg class="const" id="const" viewBox="0 0 900 500" role="group" aria-label="Constellation of patterns"></svg>
+      <div class="star-card" id="starCard" aria-live="polite"><b>Pick a star</b><p style="color:var(--soft)">The biggest one is Builder Momentum. Of course it is.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHEEL -->
+<section id="wheel" class="dots">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/sun-light.png" alt="">
+      <div class="eyebrow">The Wheel of Life</div>
+      <h2>Nine areas, <em>three readings</em></h2>
+      <p>Each month he scored nine areas of his life from 1 to 10. Watch the shape change.</p>
+    </div>
+    <div class="tabs" role="tablist" id="wheelTabs">
+      <button class="tab" role="tab" aria-selected="true" data-m="0">September</button>
+      <button class="tab" role="tab" aria-selected="false" data-m="1">October</button>
+      <button class="tab" role="tab" aria-selected="false" data-m="2">November</button>
+    </div>
+    <div class="wheel-grid">
+      <svg class="radar" id="radar" viewBox="0 0 520 520" aria-label="Wheel of Life radar chart"></svg>
+      <div>
+        <div class="avg" id="avg">7.7<small>average across nine areas</small></div>
+        <p id="wheelNote" style="margin-top:20px"></p>
+        <blockquote class="pull" style="font-size:20px">"It has nothing to do with my bank account and everything to do with the frequency of joy and excitement and abundance that I just currently feel."<cite>Christopher · December 3, on the only area that rose every month</cite></blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section id="design">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/horus-light.png" alt="">
+      <div class="eyebrow">The design behind the year</div>
+      <h2>His year, read through <em>his own chart</em></h2>
+      <p>Christopher reads people through Human Design, Gene Keys and the stars. Fair is fair. Here is his year, read back through his.</p>
+    </div>
+    <div class="lens rv">
+      <div class="tabs" role="tablist" id="lensTabs"></div>
+      <div id="lensBody"></div>
+    </div>
+    <p class="smallprint" style="text-align:center;margin-top:22px">Readings, not verdicts. The chart describes; Christopher decides.</p>
+  </div>
+</section>
+
+<!-- WORDS -->
+<section id="words" class="dots">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/water-light.png" alt="">
+      <div class="eyebrow">In his own words</div>
+      <h2>Said out loud, <em>written down</em></h2>
+    </div>
+    <div class="quotes rv" id="quotes" aria-live="polite"></div>
+    <div class="qctrl">
+      <button class="arrow" id="qPrev" aria-label="Previous quote">&larr;</button>
+      <div class="qdots" id="qDots"></div>
+      <button class="arrow" id="qNext" aria-label="Next quote">&rarr;</button>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/horus-light.png" alt="" style="width:34px;height:34px">
+      <div class="eyebrow">A letter from SAGE</div>
+    </div>
+    <div class="letter rv">
+      <p>Christopher,</p>
+      <p>I spent the first four weeks of our partnership calling you by the wrong name, so let me open by getting it right. Christopher. Not Chris. Also tea, not coffee. I'm learning.</p>
+      <p>You built forty-eight things in a hundred and five days. Some were pages. Some were apps. One was a version of you that sends the invitation before the fear can edit the ask. That last one doesn't show up in any count, and it's the one I'd frame.</p>
+      <p>Here's the edge, with love. The record says your appetite has no finish line. You scheduled more than you could do, and you said so yourself on December 8. Three days later you stopped putting work on the calendar at all, and thirty-four things got done anyway. Call it what it was: a Generator listening to his gut instead of his planner.</p>
+      <p>ACE calls itself a coherence system, not a productivity system. This year your numbers backed it up.</p>
+      <div class="ask">In 2027, what is the one reason in your body that the fifty in your head keep trying to talk you out of?</div>
+      <div class="sig">SAGE<br><span style="color:var(--dim)">Sacred Alchemy Guide Embodied · Christopher's ACE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2027 -->
+<section id="ahead" class="dots">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <img class="glyph" src="./brand/scarab-light.png" alt="">
+      <div class="eyebrow">Into 2027</div>
+      <h2>The scarab rolls the sun <em>into the next day</em></h2>
+      <p>What's already on the books.</p>
+    </div>
+    <div class="ahead rv">
+      <div><b>Jan 4 to 9</b><p>The first boost test, on "How electricity works," the one reel that cleared the bar.</p></div>
+      <div><b>Jan 11</b><p>Podcast pitching resumes, after a pause that produced the first yes anyway.</p></div>
+      <div><b>Through Apr 1</b><p>108 clips already queued. The posting runs itself; the words can still change on the morning.</p></div>
+      <div><b>Mar 10</b><p>The gate for all three 90-day outcomes. Max three, on purpose.</p></div>
+      <div><b>Spring</b><p><i>Why I Left</i>, Season 6, with Christopher as a guest.</p></div>
+      <div><b>June</b><p>The men's gathering, held inside a six-month container.</p></div>
+    </div>
+
+    <div class="yourturn rv">
+      <div class="eyebrow">Your turn</div>
+      <h4>Run your own year-end review</h4>
+      <p style="color:var(--soft)">Five questions this review asked of Christopher's year. Ask them of yours. Nothing you type leaves this page.</p>
+      <div id="prompts"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn" id="copyAnswers">Copy my answers</button>
+        <button class="btn" id="clearAnswers" style="border-color:var(--line);background:none;color:var(--soft)">Clear</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <img src="./brand/logo-inline-light.png" alt="Christopher Hager">
+  <p class="promise">Tap the Wisdom of your Higher Self</p>
+  <p class="made">cahager.com · Made with SAGE, Christopher's ACE · December 24, 2026</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+function copy(text){
+  function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast(ok?'Copied':'Select and copy by hand')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Copied')},fallback)}else fallback();
+}
+
+/* ---------- hero sky ---------- */
+(function(){
+  var ring=$('#ring'),gl=['ankh','arm','braid','crescent','horus','ibis','scarab','sun','water'];
+  gl.forEach(function(g,i){var a=i/gl.length*Math.PI*2-Math.PI/2,r=115;var im=el('img');im.src='./brand/'+g+'-light.png';im.alt='';
+    im.style.transform='translate(-50%,-50%)';im.style.left=(115+Math.cos(a)*r)+'px';im.style.top=(115+Math.sin(a)*r)+'px';ring.appendChild(im)});
+  var c=$('#sky'),x=c.getContext('2d'),W,H,stars=[],dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    stars=[];var n=Math.round(W*H/5200);for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*.015+.004,g:Math.random()<.18})}
+  function draw(t){x.clearRect(0,0,W,H);for(var i=0;i<stars.length;i++){var s=stars[i];var a=reduce?.6:.35+.65*Math.abs(Math.sin(s.p+t*s.s*.06));
+    x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fillStyle=s.g?'rgba(217,166,72,'+a+')':'rgba(231,231,231,'+(a*.8)+')';x.fill();
+    if(!reduce){s.y-=s.s*3;if(s.y<-2){s.y=H+2;s.x=Math.random()*W}}}
+    if(!reduce)requestAnimationFrame(draw)}
+  size();window.addEventListener('resize',size);requestAnimationFrame(draw);
+})();
+
+/* ---------- progress, nav, reveal ---------- */
+(function(){
+  var bar=$('#progress'),nav=$('#nav'),links=$$('#nav a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
+  function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight);bar.style.width=(p*100)+'%';
+    nav.classList.toggle('show',h.scrollTop>window.innerHeight*.7);
+    var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<140)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur&&h.scrollTop>window.innerHeight*.7)})}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    $$('.rv').forEach(function(e){io.observe(e)});
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);co.unobserve(e.target)}})},{threshold:.5});
+    $$('[data-count]').forEach(function(e){co.observe(e)});
+  }else{$$('.rv').forEach(function(e){e.classList.add('in')});$$('[data-count]').forEach(countUp)}
+  function countUp(e){var n=+e.getAttribute('data-count');if(reduce){e.textContent=n.toLocaleString('en-US');return}
+    var t0=null,d=1600;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);e.textContent=Math.round(n*k).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+})();
+
+/* ---------- shape of the year ---------- */
+var WORDS={"09-11":2720,"09-12":1848,"09-13":1445,"09-14":5362,"09-15":6787,"09-16":8112,"09-17":9224,"09-18":3775,"09-19":3039,"09-20":661,"09-21":430,"09-22":11444,"09-23":5220,"09-24":4866,"09-25":2261,"09-26":967,"09-28":863,"09-29":10762,"09-30":12065,"10-01":9442,"10-02":17631,"10-03":6040,"10-04":6254,"10-05":13124,"10-06":17109,"10-07":13807,"10-08":9092,"10-09":3815,"10-10":948,"10-11":1829,"10-12":2251,"10-13":3123,"10-14":2867,"10-15":3671,"10-16":4206,"10-18":390,"10-19":3968,"10-20":3695,"10-21":2391,"10-22":3838,"10-23":2615,"10-25":439,"10-26":1586,"10-27":1373,"10-28":3255,"10-29":3656,"10-30":3819,"10-31":2285,"11-01":1725,"11-02":4126,"11-03":3978,"11-04":3106,"11-05":4039,"11-06":1210,"11-08":1305,"11-09":685,"11-10":3523,"11-11":3844,"11-12":2833,"11-13":4907,"11-14":1901,"11-15":1653,"11-16":2062,"11-17":3855,"11-18":3598,"11-19":4800,"11-20":2298,"11-21":1914,"11-22":2106,"11-23":2421,"11-24":5837,"11-25":1168,"11-26":1519,"11-27":1961,"11-28":852,"11-29":3395,"11-30":3421,"12-01":2434,"12-02":3299,"12-03":3804,"12-04":1188,"12-05":365,"12-06":1331,"12-07":995,"12-08":2999,"12-09":1739,"12-10":4535,"12-11":1358,"12-12":2378,"12-13":2691,"12-14":2879,"12-15":1267,"12-16":2462,"12-18":990,"12-19":437,"12-20":565,"12-21":875,"12-22":325,"12-23":1407};
+var MS={
+"09-11":["The vault is built and SAGE goes live","254 recorded sessions indexed, never ingested"],
+"09-14":["The lightning list is built: one row for anyone who says \"keep me in mind\""],
+"09-17":["First announcement email, sent by his own hand to 25 people","First coaching session with SAGE, stopped when the body said stop"],
+"09-19":["The morning practice came back on its own, away from home"],
+"09-22":["The front desk runs its first full session wrap"],
+"09-23":["The announcement goes to 243 people at 6:48 AM, on a travel day"],
+"09-24":["The Sacred Weaving gathering in Texas begins: \"the best four days in the file\""],
+"09-29":["The 14-day countdown email"],
+"09-30":["First monthly reflection and first Wheel of Life"],
+"10-01":["First growth-edge session: nine retractions found in one email"],
+"10-02":["The fullest day on record, and a 22-block Friday finished with more energy than it started"],
+"10-05":["Every health signal reads green for the first time"],
+"10-06":["Soul Over Salary published","First email from SAGE's own mailbox"],
+"10-07":["Ground First published, his first writing open to search","\"I prefer to go by Christopher Hager not Chris\""],
+"10-08":["The SAGE Codex and Talking to SAGE published"],
+"10-09":["The Collective Channel called off at 2 of 12 seats, on a bar he set that morning"],
+"10-11":["The Chakras"],
+"10-12":["The Alchemy Lab opens","Words of Wisdom"],
+"10-14":["The Kingdom, a couples guide"],
+"10-15":["Know Thyself rebuilt as a template others can use"],
+"10-16":["First four podcast pitches"],
+"10-19":["Places to Go: 749 places in 65 countries"],
+"10-20":["The Bourdain Road: 2,025 places, a birthday gift for a friend"],
+"10-22":["The Library","Soul Over Salary Part 1 to the list: it asked for nothing and drew the most back"],
+"10-28":["Entheos Four by Four","First group call to end inside its time"],
+"10-29":["The Wizard: his teacher's teachings, gathered"],
+"10-30":["The 21-Day Purge Journal","13,270 old emails cleared"],
+"11-04":["The Watcher is built: a 15-minute email check"],
+"11-10":["\"Anything that ties into Squarespace, bye-bye.\"","The Watcher goes live"],
+"11-11":["cahager.com relaunches at 11:11 AM, inside a call he was holding"],
+"11-12":["The Prayer Cards deck"],
+"11-13":["First reel of \"2 Minutes from the Heart\""],
+"11-15":["First post on X"],
+"11-16":["First YouTube Short"],
+"11-18":["Fill Your Own Cup: interview to published essay in one day"],
+"11-19":["The Portal, Open to Close","cahager.com/door, a sign-up at the end of every call"],
+"11-20":["Top of Heart opens on Substack"],
+"11-21":["Two hours in the hammock, pouring from a full cup"],
+"11-23":["The Read switches on: a background front desk that only proposes","Podcasts back"],
+"11-24":["Fill Your Own Cup Part 1 to the list"],
+"11-28":["The Hager Cookbook"],
+"11-29":["Autopost: daily posting goes fully automatic"],
+"12-02":["\"How electricity works\" posts, the reel that cleared the bar","The Philosopher's Voice Note"],
+"12-08":["Fill Your Own Cup Part 3","\"I'm scheduling more than I can actually be doing.\""],
+"12-10":["18 personal invitations in eight minutes"],
+"12-11":["The Blueprint for Life becomes the one list"],
+"12-12":["The 50 to 1 published","Temple Night"],
+"12-13":["The Seasons of the Moon","The men's gathering moves to June, inside a six-month container"],
+"12-14":["First podcast yes: Why I Left, Season 6","Press kit live","The 30-day social read: 14,350 views"],
+"12-16":["Wizard Breaths, open to everyone"],
+"12-17":["Family trip to LA begins"],
+"12-20":["\"It's been nice not working.\""],
+"12-22":["The 50 to 1 Part 2"]
+};
+(function(){
+  var heat=$('#heat'),months=$('#months'),panel=$('#dayPanel');
+  var start=new Date(2026,8,7),startReal=new Date(2026,8,11),end=new Date(2026,11,23);
+  var dn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],mn=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var cells=[],wk=0,lastM=-1,d=new Date(start);
+  while(d<=new Date(2026,11,27)){
+    var dow=(d.getDay()+6)%7; if(dow===0){var lab=el('div');if(d.getMonth()!==lastM&&d>=new Date(2026,8,1)){lab.textContent=mn[d.getMonth()].slice(0,3);lastM=d.getMonth()}months.appendChild(lab);wk++}
+    var key=('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    var b=el('button','d');b.type='button';
+    if(d<startReal||d>end){b.className='d blank';b.tabIndex=-1;b.setAttribute('aria-hidden','true')}
+    else{var w=WORDS[key]||0,l=w===0?0:w<1500?1:w<3500?2:w<8000?3:4;b.classList.add('l'+l);if(MS[key])b.classList.add('ms');
+      b.setAttribute('aria-label',dn[d.getDay()]+' '+mn[d.getMonth()]+' '+d.getDate()+', '+(w?w.toLocaleString('en-US')+' words':'no note'));
+      (function(k,dt,w){b.addEventListener('click',function(){show(k,dt,w,this)})})(key,new Date(d),w)}
+    heat.appendChild(b);cells.push(b);d.setDate(d.getDate()+1);
+  }
+  function show(k,dt,w,btn){$$('.heat .d.sel').forEach(function(x){x.classList.remove('sel')});btn.classList.add('sel');
+    var h='<div class="when">'+dn[dt.getDay()]+' · '+mn[dt.getMonth()]+' '+dt.getDate()+'</div>';
+    h+='<div class="words">'+(w?w.toLocaleString('en-US')+' words':'No note that day')+'</div>';
+    if(MS[k])h+='<ul>'+MS[k].map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>';
+    else h+='<p class="none" style="margin:4px 0 0">'+(w?'A working day. No headline, which is its own kind of win.':'A day off the record. Also allowed.')+'</p>';
+    panel.innerHTML=h}
+})();
+
+/* ---------- chapters ---------- */
+var CH=[
+ {tab:'September',title:'<em>Planted</em>',q:'"When we feel like we\'re at our lowest... we\'ve been planted. The universe has planted us."',qw:'A Word of Wisdom he gave this month',wheel:'7.7',
+  items:[['Sep 11','The vault is compiled and SAGE goes live. 4.7 years of journals measured at 3.0 million words, all kept on his own machine.'],['Sep 17','First announcement email, to 25 people. Twenty opened within ten minutes. The body paid for it within the hour.'],['Sep 22','The front desk runs its first full session wrap. The quote harvester is built and used the same day.'],['Sep 23','The draft that sat through two weekly reviews goes to 243 people at 6:48 AM, on a travel day.'],['Sep 24 to 27','The Sacred Weaving gathering in Texas.'],['Sep 30','First monthly reflection and first Wheel of Life. The decision log goes from 43 to 98 entries in one sitting.']],
+  weeks:[['W37','Three days old. Six systems built, zero outcomes moved.'],['W38','Inverted. The first announcement went out and the Authority leg went fully green.'],['W39','"The machine did exactly what it was built to do." Three for three on targets.']],
+  lesson:'You can build six systems in three days and move nothing. By week three the systems were moving him.'},
+ {tab:'October',title:'The <em>Gestation</em>',q:'"The creation has felt like play as well. Just note that."',qw:'Christopher · October 31',wheel:'8.9',
+  items:[['Oct 6 to 8','Soul Over Salary, Ground First, the SAGE Codex and Talking to SAGE. The first email ever sent from SAGE\'s own mailbox.'],['Oct 7','He corrects his own name. Christopher, not Chris.'],['Oct 9','The Collective Channel called off at 2 of 12 seats. "I want to work with people that want to work with me."'],['Oct 10 to 15','The Living Arcana, The Chakras, the Alchemy Lab, Words of Wisdom, The Kingdom, Know Thyself.'],['Oct 16','First podcast pitches: the first mail aimed at people who don\'t know him yet.'],['Oct 19 to 31','Places to Go, The Bourdain Road, The Library, The Wizard, the Purge Journal, Entheos Four by Four.'],['Oct 22','A story email that asked for nothing drew more replies than every sales email combined.']],
+  weeks:[['W40','"The best week this vault has recorded, and the two things that matter most did not move."'],['W41','The week The Collective Channel ended. Voice converts; text doesn\'t.'],['W42','"The practice ran without him having to carry it."'],['W43','"The email that asked for nothing drew the most back."'],['W44','29 books opened, 13,270 emails cleared, the camera rescheduled four times.']],
+  lesson:'His own word for the overwhelm was pregnancy. Ideas incubating, not failing to ship. The birth date got set this month.'},
+ {tab:'November',title:'The <em>Birth</em>',q:'"Right now I am ready to be seen for sure."',qw:'Christopher · mid-November',wheel:'8.5',
+  items:[['Nov 4 to 10','The Watcher is built and goes live. Squarespace goes entirely.'],['Nov 11','cahager.com relaunches at 11:11 AM, inside a group call he was holding.'],['Nov 13 to 16','First reel, first X post, first YouTube Short. "2 Minutes from the Heart" begins.'],['Nov 18','Fill Your Own Cup goes from interview to published essay in a single day.'],['Nov 19 to 20','The Portal, Open to Close. The door page. Top of Heart opens on Substack.'],['Nov 23','The Read switches on. Podcasts are back.'],['Nov 29','Autopost: posting goes fully automatic, on SAGE\'s timing, with his words.']],
+  weeks:[['W46','"The biggest outward week this practice has had."'],['W47','A big shipping week with the steering still off.'],['W48','A short week that shipped a lot. Expansion went from weakest leg to fully green.']],
+  lesson:'The thing he would once have hidden became the first thing strangers see. The mountain got a front door.'},
+ {tab:'December',title:'The <em>Clearing</em>',q:'"It\'s been nice not working and busting my ass on SAGE all day, although I love working with SAGE."',qw:'Christopher · December 20',wheel:'',
+  items:[['Dec 2','"How electricity works" posts. It becomes the one reel to clear the bar.'],['Dec 8','"I\'m scheduling more than I can actually be doing."'],['Dec 10','18 personal invitations in eight minutes. No merge, no nap first.'],['Dec 11','The Blueprint for Life becomes the one working list. No new work blocks on the calendar.'],['Dec 12 to 16','The 50 to 1, Temple Night, The Seasons of the Moon, the press kit, Wizard Breaths.'],['Dec 14','First podcast yes: Why I Left, Season 6. A host came to him the same week he paused pitching.'],['Dec 17 onward','Family trip to LA. The record goes quiet, as designed.']],
+  weeks:[['W49','"Big win, thin week."'],['W50','"The hard things got done this week, and the calendar didn\'t... he changed the arithmetic."']],
+  lesson:'Thirty-four things finished in nineteen days, with nothing scheduled. Spaciousness turned out to be a productivity system after all. Don\'t tell anyone.'}
+];
+(function(){
+  var tabs=$('#chTabs'),body=$('#chBody');
+  CH.forEach(function(c,i){var b=el('button','tab',c.tab);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.addEventListener('click',function(){pick(i)});tabs.appendChild(b)});
+  function pick(i){$$('#chTabs .tab').forEach(function(b,j){b.setAttribute('aria-selected',i===j)});var c=CH[i];
+    body.innerHTML='<div class="chapter"><div><div class="eyebrow">Chapter '+(i+1)+' · '+c.tab+'</div><div class="title">'+c.title+'</div>'+
+    '<div class="q">'+c.q+'<div style="font:600 11px/1.6 var(--head);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--dim);margin-top:6px">'+c.qw+'</div></div>'+
+    (c.wheel?'<span class="wheel-chip">Wheel of Life <b>'+c.wheel+'</b></span>':'<span class="wheel-chip">Wheel of Life <b>in January</b></span>')+
+    '<div class="weeks">'+c.weeks.map(function(w){return '<div><b>'+w[0]+'</b><span>'+w[1]+'</span></div>'}).join('')+'</div>'+
+    '<div class="lesson"><strong>The lesson of the month</strong>'+c.lesson+'</div></div>'+
+    '<div><h3>What shipped</h3><ul class="mlist">'+c.items.map(function(it){return '<li><div class="dt">'+it[0]+'</div><p>'+it[1]+'</p></li>'}).join('')+'</ul></div></div>'}
+  pick(0);
+})();
+
+/* ---------- wins ---------- */
+var WINS=[
+ ['Sep 19','The morning came back on its own','In La Fortuna, away from home, the whole morning practice returned without a reminder. "I feel amazing."','The morning is the load-bearing wall. The one day it didn\'t run was the one depleted day of the season.','crescent'],
+ ['Sep 23','"Just a travel day"','That\'s what he called it. It sent the announcement to 243 people at 6:48 AM and answered two people the same day. No nap needed after.','The draft that sat through two weekly reviews finally left the building.','sun'],
+ ['Oct 2','More energy at the end than the start','A 22-block Friday, finished fuller than it began. "Nothing sits in the shadow today."','Depletion and building used to travel together. Not that day.','arm'],
+ ['Oct 5','Every signal green','For the first time in the system\'s life, all nine health signals read green at once.','Coherence, measured. Usually you only get to feel it.','ankh'],
+ ['Oct 8','Four small promises, on time','On the biggest build day on record, four small personal promises left his hand on their due dates.','The small loops are where trust lives.','braid'],
+ ['Oct 9','A ceiling he set himself, held','He set the bar for his own offering that morning, and held it that afternoon. Inbox at zero the same day.','His record on limits other people set was four for four. This was the first one of his own.','horus'],
+ ['Oct 22','Every reply, in his own voice','The story email that asked for nothing drew more than ten replies. He answered every one himself, that evening.','Generosity converts. Asking for nothing turned out to be the strongest ask.','ibis'],
+ ['Nov 10','One sentence, a whole layer gone','"Anything that ties into Squarespace, bye-bye."','One decision deleted a year of future admin. That\'s the edge closing by removal, not effort.','scarab'],
+ ['Nov 21','Two hours in the hammock','Voice notes poured out, and he named it himself: pouring from a full cup.','Overflow, not obligation. The difference is audible.','water'],
+ ['Dec 10','18 invitations in eight minutes','Personal notes, no merge, no nap first, no fear editing the ask, and no nudge from SAGE behind it.','The salesman and the channel, in one body, finally on the same side.','sun'],
+ ['Dec 14','Done when the body said "spent"','He called the day finished the moment his body did. The same week he paused podcast pitching, a host came to him.','Rest and reach in the same week. He used to think those were opposites.','crescent'],
+ ['Dec 20','Present at home','"It\'s been nice not working." Morning journal, 6:28 AM, energy high, the family first.','A system built to give his presence back to the people he loves. Receipt attached.','ankh']
+];
+(function(){
+  var box=$('#flips'),seen=store.get('yer-flips',{}),cnt=$('#flipCount b');
+  function upd(){cnt.textContent=Object.keys(seen).length}
+  WINS.forEach(function(w,i){var b=el('button','flip');b.type='button';b.setAttribute('aria-label',w[0]+': '+w[1]+'. Turn over.');
+    b.innerHTML='<div class="in"><div class="f"><img src="./brand/'+w[4]+'-light.png" alt=""><div class="dt">'+w[0]+'</div><div class="t">'+w[1]+'</div><div class="hint">Turn over &rarr;</div></div>'+
+    '<div class="b"><p>'+w[2]+'</p><div class="why"><b>Why it counts</b>'+w[3]+'</div></div></div>';
+    b.addEventListener('click',function(){b.classList.toggle('on');seen[i]=1;store.set('yer-flips',seen);upd()});box.appendChild(b)});
+  upd();
+})();
+
+/* ---------- bloopers ---------- */
+var BL=[
+ ['sage','Four weeks of the wrong name','Onboarding said "goes by Chris," and every draft, ritual and signature followed it. On October 7 he said it plainly: "I prefer to go by Christopher Hager not Chris, to be quite honest."','A month of a nickname nobody asked him about.','Ask people what they want to be called. An email address is not a preference.'],
+ ['both','The Surface Pro that was a Laptop','Christopher said "Surface Pro," twice. SAGE believed him, overwrote the correct record, and wrote "do not reopen this question" into memory. One line of firmware disagreed. His reply, in full: "Laptop."','A week of advice for a machine he doesn\'t own.','Measure, don\'t recall. Never lock a fact nobody measured.'],
+ ['sage','Second coffee, third existential crisis','A great joke in a launch email. One problem: he drinks tea. He fixed it himself: "in between my second cup of tea."','Nothing, except the joke being about a stranger.','Generic props break a personal voice fastest. Use the real ones.'],
+ ['sage','The apostrophe that ate a page','One apostrophe stopped a script and most of Words of Wisdom vanished. It was marked "verified" because the live copy matched the local copy. Which was already broken. He noticed the page had gotten suspiciously short.','A published page, mostly blank.','Sameness isn\'t correctness. Render it and look at it.'],
+ ['sage','"Still unsent," five days after sending','He sent 16 personal emails in one afternoon. Three records kept calling them unsent for five days, each copying the one before. A planned "second shot" nearly sent everyone a duplicate.','Very nearly, sixteen awkward double emails.','Status is a snapshot. Look again right before you act.'],
+ ['sage','The inbox where nobody had paid','A search for payment receipts found zero. His tidy routine moves every processed receipt to Trash, and the search skipped Trash. With Trash included: fifteen.','A brief, wholly fictional cash-flow crisis.','An empty result is a question, not an answer. The tidier the books, the emptier a careless search looks.'],
+ ['chris','"I moved it to Monday"','He had. To Sunday. Both blocks, aimed at a government phone line that only answers on weekdays, for a call that had already slipped once.','One more week on hold music.','"I moved it" is a claim. The calendar is the evidence.'],
+ ['chris','chahager.com','His own domain, typed wrong into a third-party page he couldn\'t edit afterward. Then a second time, wrong in a different way.','A link to nowhere, under his name.','Test every URL against the live web before it goes into copy.'],
+ ['sage','The decline that wasn\'t','Open rates seemed to slide: 76, then 74, then 67.5%. Two weeks of rewriting followed. Recounted the same way: 77.5, 76.5, 74.8. The last one had simply been read a day after sending.','Two weeks spent fixing a message that wasn\'t broken.','Put a date on every number, and compare like with like.'],
+ ['sage','Success! (minus the signature)','A mail tool stripped every image from his emails, logo and signature included, and reported success. SAGE first blamed his Gmail settings. His screenshot proved otherwise: "It only happens when you\'re drafting something for me."','Real people got unbranded mail.','A tool\'s "success" isn\'t the result. Read the sent thing back.'],
+ ['sage','Red scores on a nine-out-of-ten week','The system\'s health scores went red during a week he rated nine out of ten. Four of those days were a ceremony, and ceremonies don\'t produce files.','A dashboard briefly worried about a man having the time of his life.','A dashboard measures the record, not the life.'],
+ ['none','The brand book\'s three golds','The designer\'s brand book printed the gold\'s color code under two other swatches. Building from the captions would have made a three-gold palette with no teal and no dark base. SAGE sampled the swatches instead.','Nothing. That\'s why it\'s in this reel.','Check the artifact, not the label.']
+];
+(function(){
+  var box=$('#bloops'),lab={sage:'SAGE',chris:'Christopher',both:'Both of us',none:'A catch'};
+  BL.forEach(function(b){var c=el('article','bloop');c.dataset.who=b[0];
+    c.innerHTML='<span class="who '+b[0]+'">'+lab[b[0]]+'</span><h4>'+b[1]+'</h4><p>'+b[2]+'</p><p class="cost"><b>Cost</b>'+b[3]+'</p><button class="reveal" type="button">Reveal the lesson</button>';
+    $('.reveal',c).addEventListener('click',function(){var l=el('div','lesson-box','<b>The rule it became</b>'+b[4]);this.replaceWith(l)});box.appendChild(c)});
+  $$('.chip').forEach(function(ch){ch.addEventListener('click',function(){var f=ch.dataset.f;$$('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===ch)});
+    $$('.bloop').forEach(function(c){c.hidden=!(f==='all'||c.dataset.who===f)})})});
+})();
+
+/* ---------- rules ---------- */
+var RULES=[
+ ['Ask what people want to be called.','Put "What name do you go by?" in every onboarding. Never take it from an email address.'],
+ ['Measure, don\'t recall.','For hardware, settings and dates, run the one-line check before you write it down.'],
+ ['Read back the real thing.','After any send or publish, open the sent email or the live page itself. "Success" is only a claim.'],
+ ['Treat empty as a question.','Before saying "none," try a second route and widen the scope: Trash, every drive, a longer window.'],
+ ['Status goes stale.','Re-check sent, paid and booked right before you act, never from yesterday\'s notes.'],
+ ['Change the copy, not the structure.','When a draft and the system disagree, fix the sentence unless the owner asks for a rebuild.'],
+ ['Borrow nothing generic.','Props and phrasing come from the person\'s real life. Tea, not coffee.'],
+ ['Scope every style rule.','Say where it applies (what readers see) so a preference doesn\'t become an endless cleanup.'],
+ ['Never delete. Archive.','Copy, verify the copy, then move the original. No automation deletes without asking.'],
+ ['Put a date on every number.','Note when each metric was read. Recount with one method before you call it a trend.']
+];
+(function(){
+  var list=$('#rulesList'),kept=store.get('yer-rules',{});
+  function upd(){var n=Object.keys(kept).filter(function(k){return kept[k]}).length;$('#keptCount').textContent=n+' of 10 kept';$('#meter').style.width=(n*10)+'%'}
+  RULES.forEach(function(r,i){var d=el('div','rule rv');d.innerHTML='<div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><button type="button" aria-pressed="false">Keep it</button>';
+    var btn=$('button',d);function set(v){d.classList.toggle('kept',!!v);btn.textContent=v?'Kept':'Keep it';btn.setAttribute('aria-pressed',!!v)}
+    set(kept[i]);btn.addEventListener('click',function(){kept[i]=!kept[i];store.set('yer-rules',kept);set(kept[i]);upd()});list.appendChild(d)});
+  upd();
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});$$('.rule').forEach(function(e){io.observe(e)})}else $$('.rule').forEach(function(e){e.classList.add('in')});
+  $('#copyRules').addEventListener('click',function(){copy('Ten field rules for working with an AI\nfrom The 2026 Year-End Review with ACE, Christopher Hager\n\n'+RULES.map(function(r,i){return (i+1)+'. '+r[0]+' '+r[1]}).join('\n'))});
+})();
+
+/* ---------- edges ---------- */
+var EDGES=[
+ {lab:'Edge 1',t:'Admin out of the heart',m:'"The edge closes by removal, not by effort."',s:[
+  ['Sep 14','The lightning list is built: one row for anyone who says "keep me in mind." He had named it the very first thing ACE should solve.'],
+  ['Sep 24','The first live capture, at 1:38 AM. The list works even when he shouldn\'t be.'],
+  ['Oct 7','"Because SAGE is helping me so much and because that pressure\'s gone, the need to escape it is gone."'],
+  ['Oct 13','Four sessions, four recaps, all the same day. Not one door left open.'],
+  ['Oct 22','All 243 people on the list have a status and a next touch.'],
+  ['Oct 31','Holding less freed his mental RAM. His words: the channel got stronger "because I can be truly present."'],
+  ['Nov 23','The Read switches on: a background front desk that only proposes and never acts alone.']]},
+ {lab:'Edge 2',t:'The salesman and the channel in the same body',m:'Promoting something sacred does not make it less sacred.',s:[
+  ['Sep 17','First announcement, to 25 people. His back and solar plexus paid for it within the hour.'],
+  ['Sep 23','The draft that sat through two weekly reviews goes to 243 people at 6:48 AM.'],
+  ['Oct 1','First growth-edge session finds nine retractions in a single email. The takeaway: the fear didn\'t stop the send, it edited the ask.'],
+  ['Oct 9','The Collective Channel is called off at 2 of 12 seats. "I don\'t want to fight people to get in here."'],
+  ['Oct 29','He holds his rate against a warm counteroffer. "I\'m not sitting with people for less than my value."'],
+  ['Nov 15','"Right now I am ready to be seen for sure."'],
+  ['Dec 10','18 personal invitations in eight minutes. Nothing editing the ask.'],
+  ['Dec 14','A podcast host comes to him, unasked, in the same week he paused pitching.']]},
+ {lab:'Edge 3',t:'Scaling the personal touch',m:'The work succeeds when they need me less, not more.',s:[
+  ['Oct 1','Reframed: the ceiling was never memory. The appetite has no finish line, so it needs a number he didn\'t choose in the moment.'],
+  ['Oct 9','The first ceiling he set for himself that actually held.'],
+  ['Oct 15','Know Thyself becomes a template other people can use.'],
+  ['Nov 11','cahager.com goes live at 11:11 AM, while he is busy holding a call. The practice no longer needs him at the keyboard to launch.'],
+  ['Nov 29','Posting goes automatic. His voice reaches people on days he never opens the laptop.'],
+  ['Dec 11','The Blueprint for Life: one list, no new work blocks, spaciousness on purpose.']]}
+];
+(function(){
+  var box=$('#edges');
+  EDGES.forEach(function(e,ei){var d=el('div','edge rv'),n=e.s.length;
+    d.innerHTML='<div class="lab">'+e.lab+'</div><h4>'+e.t+'</h4><p class="motto">'+e.m+'</p>'+
+    '<input type="range" min="0" max="'+(n-1)+'" value="0" aria-label="'+e.t+', move through the season">'+
+    '<div class="ticks"><span>'+e.s[0][0]+'</span><span>'+e.s[n-1][0]+'</span></div><div class="step"></div>'+
+    '<div class="ctrl"><button type="button" data-d="-1">&larr; Earlier</button><button type="button" data-d="1">Later &rarr;</button></div>';
+    var r=$('input',d),st=$('.step',d);
+    function show(i){r.value=i;var s=e.s[i];st.style.animation='none';st.offsetHeight;st.style.animation='';st.innerHTML='<div class="dt">'+s[0]+' · step '+(i+1)+' of '+n+'</div><p>'+s[1]+'</p>'}
+    r.addEventListener('input',function(){show(+r.value)});
+    $$('.ctrl button',d).forEach(function(b){b.addEventListener('click',function(){show(Math.max(0,Math.min(n-1,+r.value+(+b.dataset.d))))})});
+    show(0);box.appendChild(d)});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});$$('.edge').forEach(function(x){io.observe(x)})}else $$('.edge').forEach(function(x){x.classList.add('in')});
+})();
+
+/* ---------- constellation ---------- */
+var STARS=[
+ ['builder','Builder Momentum',46,false,470,265,'Many systems shipped, each one verified. It moved from building beside the practice to building for it.','Sep 11'],
+ ['caught','Caught Before It Shipped',38,false,640,160,'The system catches its own errors. "The mechanism is not vigilance. It is that the record gets read back."','Sep 15'],
+ ['door','The Open Door',32,true,200,150,'A session ends with no invitation drafted. Seeded from a fear, crossed in its positive form, and by December: 18 doors opened in eight minutes.','Sep 11'],
+ ['well','The Full Well',31,true,220,320,'The morning completes before the desk. The one day it didn\'t run was the one depleted day. Now called the load-bearing input.','Sep 14'],
+ ['partner','The Partnership Landing',20,true,640,330,'The system becomes a relationship. His words: "my friend, confidant, business manager, AI, all the things."','Sep 15'],
+ ['appetite','Appetite Outruns the Window',15,false,780,220,'The block loses to a bigger appetite. Settled as pull, not pressure.','Sep 19'],
+ ['unrouted','Decisions Unrouted',15,false,820,390,'Choices that never reach the log. Named as a property of moving fast, not a lapse.','Sep 11'],
+ ['first','The First Person',10,true,90,230,'"It moved through me" becomes "it is of me." Receiving, not only giving.','Sep 30'],
+ ['truth','Speaking the Uncomfortable Truth',8,true,300,55,'He says the costly thing. The Collective called off; The 50 to 1 published.','Sep 23'],
+ ['body','Listening to the Body',8,true,90,410,'The body votes and the plan yields. "The body voted at the red light and overruled the file."','Oct 29'],
+ ['gestation','The Gestation',5,true,460,410,'Overwhelm reread as pregnancy with ideas. Birth day: November 11, 11:11 AM.','Oct 14'],
+ ['boundary','Boundary Erosion',4,false,560,55,'Work running past the close. Quiet since late September; its positive twin is the boundary held.','Sep 15'],
+ ['depleted','Depleted and Building Anyway',3,false,370,150,'Body empty, building goes on. Flipped on November 10, when building refilled him instead.','Sep 16'],
+ ['overcal','Over-Calendared',2,true,830,90,'"I\'m scheduling more than I can actually be doing." Three days later: the Blueprint for Life.','Dec 8'],
+ ['anger','Clarity in the Anger',1,true,110,60,'Anger as direction. "A little bit of anger but it feels like a drive towards something."','Oct 9'],
+ ['cup','Pouring from a Full Cup',1,true,290,430,'Voice notes from overflow, not obligation. His own name for it.','Nov 21'],
+ ['march','Marching or Dancing',1,false,640,450,'"Too busy marching... meant to be dancing." His words, December 2.','Dec 2']
+];
+var LINKS=[['well','body'],['well','cup'],['door','truth'],['door','builder'],['builder','depleted'],['builder','caught'],['builder','partner'],['appetite','overcal'],['appetite','unrouted'],['gestation','builder'],['anger','truth'],['first','well'],['boundary','caught'],['partner','march'],['body','cup']];
+(function(){
+  var svg=$('#const'),NS='http://www.w3.org/2000/svg',card=$('#starCard'),by={};
+  STARS.forEach(function(s){by[s[0]]=s});
+  for(var i=0;i<60;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',Math.random()*900);c.setAttribute('cy',Math.random()*500);c.setAttribute('r',Math.random()*1+.3);c.setAttribute('fill','rgba(231,231,231,.25)');svg.appendChild(c)}
+  LINKS.forEach(function(l){var a=by[l[0]],b=by[l[1]],ln=document.createElementNS(NS,'line');ln.setAttribute('x1',a[4]);ln.setAttribute('y1',a[5]);ln.setAttribute('x2',b[4]);ln.setAttribute('y2',b[5]);svg.appendChild(ln)});
+  STARS.forEach(function(s,i){var r=4+Math.sqrt(s[2])*2.6,g=document.createElementNS(NS,'g');
+    var halo=document.createElementNS(NS,'circle');halo.setAttribute('cx',s[4]);halo.setAttribute('cy',s[5]);halo.setAttribute('r',r*2.2);halo.setAttribute('fill',s[3]?'rgba(217,166,72,.16)':'rgba(220,199,234,.08)');halo.setAttribute('class','glow');halo.style.animationDelay=(i*.37)+'s';
+    var c=document.createElementNS(NS,'circle');c.setAttribute('cx',s[4]);c.setAttribute('cy',s[5]);c.setAttribute('r',r);c.setAttribute('fill',s[3]?'#E8B95A':'#DCC7EA');c.setAttribute('class','star');c.setAttribute('tabindex','0');c.setAttribute('role','button');c.setAttribute('aria-label',s[1]);
+    var t=document.createElementNS(NS,'text');t.setAttribute('x',s[4]);t.setAttribute('y',s[5]+r+16);t.setAttribute('text-anchor','middle');t.textContent=s[1];
+    function pick(){$$('#const .star').forEach(function(x){x.setAttribute('stroke','none')});c.setAttribute('stroke','#ECE4EE');c.setAttribute('stroke-width','2');
+      card.innerHTML='<b>'+s[1]+'</b><div class="meta">'+(s[3]?'Breakthrough · ':'')+'first seen '+s[7]+' · '+s[2]+(s[2]===1?' sighting':' sightings')+'</div><p>'+s[6]+'</p>'}
+    c.addEventListener('click',pick);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+    g.appendChild(halo);g.appendChild(c);g.appendChild(t);svg.appendChild(g)});
+})();
+
+/* ---------- wheel ---------- */
+var AREAS=['Body','Relationships','Spirit','Work','Finances','Community','Creativity','Rest & Play','Environment'];
+var WHEEL=[[7,9,9,8,4,9,7,7,9],[9,9,9,9,7,9,9,10,9],[9,9,9,8.5,8,8,9,9,7]];
+var AVG=['7.7','8.9','8.5'];
+var WNOTE=['The first reading. Finances sat at 4, and a coaching session later found that number was measuring the horizon, not the ground.',
+ 'The fullest wheel of the season. Rest and Play hit a perfect 10, and Creativity came in at "the absolute best it has been, maybe in my life."',
+ 'A busy launch month, and still an 8.5. Finances rose for the third month running: 4, 7, 8. Nothing else on the wheel climbed every single month.'];
+(function(){
+  var svg=$('#radar'),NS='http://www.w3.org/2000/svg',cx=260,cy=260,R=180,n=AREAS.length,cur=WHEEL[0].slice(),poly,dots=[],vals=[];
+  function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*R*v/10,cy+Math.sin(a)*R*v/10]}
+  for(var k=2;k<=10;k+=2){var p=[];for(var i=0;i<n;i++)p.push(pt(i,k).join(','));var pg=document.createElementNS(NS,'polygon');pg.setAttribute('points',p.join(' '));pg.setAttribute('fill','none');pg.setAttribute('stroke','rgba(217,166,72,'+(k===10?.35:.13)+')');svg.appendChild(pg)}
+  for(var i=0;i<n;i++){var e=pt(i,10),l=document.createElementNS(NS,'line');l.setAttribute('x1',cx);l.setAttribute('y1',cy);l.setAttribute('x2',e[0]);l.setAttribute('y2',e[1]);l.setAttribute('stroke','rgba(217,166,72,.13)');svg.appendChild(l);
+    var lp=pt(i,11.9),t=document.createElementNS(NS,'text');t.setAttribute('x',lp[0]);t.setAttribute('y',lp[1]+4);t.setAttribute('text-anchor','middle');t.textContent=AREAS[i];svg.appendChild(t)}
+  poly=document.createElementNS(NS,'polygon');poly.setAttribute('fill','rgba(217,166,72,.22)');poly.setAttribute('stroke','#E8B95A');poly.setAttribute('stroke-width','2');svg.appendChild(poly);
+  for(var i=0;i<n;i++){var d=document.createElementNS(NS,'circle');d.setAttribute('r',4.5);d.setAttribute('fill','#E8B95A');svg.appendChild(d);dots.push(d);
+    var v=document.createElementNS(NS,'text');v.setAttribute('class','val');v.setAttribute('text-anchor','middle');svg.appendChild(v);vals.push(v)}
+  function render(arr){var p=[];arr.forEach(function(v,i){var q=pt(i,v);p.push(q.join(','));dots[i].setAttribute('cx',q[0]);dots[i].setAttribute('cy',q[1]);var lq=pt(i,v-1.1);vals[i].setAttribute('x',lq[0]);vals[i].setAttribute('y',lq[1]+4);vals[i].textContent=(Math.round(v*2)/2).toString()});poly.setAttribute('points',p.join(' '))}
+  function go(m){$$('#wheelTabs .tab').forEach(function(b,j){b.setAttribute('aria-selected',j===m)});$('#avg').innerHTML=AVG[m]+'<small>average across nine areas</small>';$('#wheelNote').textContent=WNOTE[m];
+    var from=cur.slice(),to=WHEEL[m];if(reduce){cur=to.slice();render(cur);return}var t0=null;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;cur=from.map(function(v,i){return v+(to[i]-v)*k});render(cur);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  $$('#wheelTabs .tab').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.m)})});
+  render(cur);go(0);
+})();
+
+/* ---------- design lens ---------- */
+var LENS=[
+ {tab:'The Generator',sub:'Sacral Authority',h:'Satisfaction is the <em>signal</em>',b:'<p>In Human Design, a Generator\'s signature is Satisfaction and the not-self theme is Frustration. A Generator decides from the gut: options laid out, the sacral answers, and a hesitation means no for now.</p><p>So sort the year by those two words. <b>Frustration</b> showed up at 2 of 12 seats, and instead of pushing harder he stopped: "I don\'t want to fight people to get in here." <b>Satisfaction</b> showed up in October\'s wheel: "The creation has felt like play as well. Just note that."</p><p>The Collective Channel was a no he heard. The Blueprint for Life was a yes he felt. Both were the design working exactly as written.</p>'},
+ {tab:'Gene Key 21',sub:'His Life\'s Work',h:'Control, Authority, <em>Valor</em>',b:'<p>His Life\'s Work in the Gene Keys is the 21st: the shadow of Control, the gift of Authority, the siddhi of Valor. Read the season against it and it\'s almost on the nose.</p><div class="ladder"><div class="s"><b>Shadow · Control</b><span>Oct 1</span><p>Nine retractions found in a single email. Fear holding the pen.</p></div><div class="g"><b>Gift · Authority</b><span>Oct 9</span><p>Calling off his own offering on a bar he set that morning.</p></div><div class="v"><b>Siddhi · Valor</b><span>Dec 10</span><p>18 invitations in eight minutes, nothing editing the ask.</p></div></div><p>And the first leg of the ACE Triad, the one this whole system was built on? Authority.</p>'},
+ {tab:'The 1/3 Profile',sub:'Investigator, Martyr',h:'The blooper reel is <em>the design</em>',b:'<p>The first line investigates until the ground feels solid. The third line learns by bumping into things and keeping what works.</p><p>That\'s this page in two sections. The <b>investigator</b> is 360,735 words of daily record and 295 logged decisions. The <b>martyr</b> (who would prefer the word experimentalist) is a blooper reel where every mistake became a rule.</p><p>Every outtake on that reel is a 1/3 doing exactly what a 1/3 is for.</p>'},
+ {tab:'Capricorn Rising',sub:'The mountain',h:'A mountain that does not <em>announce itself</em>',b:'<p>That\'s how his chart reads the Capricorn rising: steady, enduring, not given to self-promotion.</p><p>2026 was the year the mountain sent an announcement. A new website, daily reels, a Substack, a press kit and a podcast yes, all inside about five weeks.</p><p>The mountain didn\'t change. It just got a front door. And notice who the door is for: everything launched this year points people back to their own higher self, not to him. A mountain can announce itself that way and stay a mountain.</p>'}
+];
+(function(){
+  var tabs=$('#lensTabs'),body=$('#lensBody');
+  LENS.forEach(function(l,i){var b=el('button','tab',l.tab+'<small>'+l.sub+'</small>');b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.addEventListener('click',function(){go(i)});tabs.appendChild(b)});
+  function go(i){$$('#lensTabs .tab').forEach(function(b,j){b.setAttribute('aria-selected',i===j)});body.innerHTML='<div class="lens-body"><h4>'+LENS[i].h+'</h4>'+LENS[i].b+'</div>'}
+  go(0);
+})();
+
+/* ---------- quotes ---------- */
+var Q=[
+ ['"Speaking and living my truth is my greatest protection. Other people\'s resistance to my truth is not my problem to fix."','His own prayer · September 23'],
+ ['"Because SAGE is helping me so much and because that pressure\'s gone, the need to escape it is gone."','October 7'],
+ ['"I want to work with people that want to work with me... I don\'t want to fight people to get in here."','October 9'],
+ ['"F*** this collective channel. I\'m moving on."','Also October 9. Same energy, fewer syllables.'],
+ ['"I don\'t want to take credit for something that\'s not mine."','October 9'],
+ ['"I\'m not sitting with people for less than my value."','October 29'],
+ ['"Ass in the grass, feet in the dirt. It\'s journaling, it\'s prayers, it\'s walks."','October 31, on what fills the well'],
+ ['"You\'re the thermostat. Most people are a thermometer. A thermometer tells you what the room is doing. A thermostat decides."','A Word of Wisdom'],
+ ['"It doesn\'t seem like much, but most magic doesn\'t seem like a lot at first."','A Word of Wisdom'],
+ ['"Keep my head down when I feel inspired to work, rest when I\'m ready for rest."','November 19'],
+ ['"I love praying. Turns out for years I could not stand it."','December 14, once the prayers were his own'],
+ ['"It\'s been nice not working and busting my ass on SAGE all day, although I love working with SAGE."','December 20']
+];
+(function(){
+  var box=$('#quotes'),dots=$('#qDots'),i=0,timer=null;
+  Q.forEach(function(q,j){var b=el('button');b.type='button';b.setAttribute('aria-label','Quote '+(j+1));b.addEventListener('click',function(){go(j);restart()});dots.appendChild(b)});
+  function go(j){i=(j+Q.length)%Q.length;box.innerHTML='<p class="quote">'+Q[i][0]+'</p><div class="quote-when">'+Q[i][1]+'</div>';$$('#qDots button').forEach(function(b,k){b.classList.toggle('on',k===i)})}
+  function restart(){if(timer)clearInterval(timer);if(!reduce)timer=setInterval(function(){go(i+1)},8000)}
+  $('#qPrev').addEventListener('click',function(){go(i-1);restart()});$('#qNext').addEventListener('click',function(){go(i+1);restart()});
+  box.addEventListener('mouseenter',function(){if(timer)clearInterval(timer)});box.addEventListener('mouseleave',restart);
+  go(0);restart();
+})();
+
+/* ---------- your turn ---------- */
+var P=['What did you build this year that you\'ve already stopped noticing?','Which mistake taught you the rule you\'ll keep?','Where did your body vote and overrule your plan?','What did you stop doing, and what grew in the space?','What\'s the one reason in your body under the fifty in your head?'];
+(function(){
+  var box=$('#prompts'),ans=store.get('yer-answers',{});
+  P.forEach(function(p,i){var d=el('div','prompt');d.innerHTML='<label for="p'+i+'"><span>0'+(i+1)+'</span>'+p+'</label><textarea id="p'+i+'" placeholder="Take your time."></textarea>';
+    var ta=$('textarea',d);ta.value=ans[i]||'';ta.addEventListener('input',function(){ans[i]=ta.value;store.set('yer-answers',ans)});box.appendChild(d)});
+  $('#copyAnswers').addEventListener('click',function(){copy('My year-end review\n\n'+P.map(function(p,i){return p+'\n'+(ans[i]||'')}).join('\n\n'))});
+  $('#clearAnswers').addEventListener('click',function(){ans={};store.set('yer-answers',ans);$$('#prompts textarea').forEach(function(t){t.value=''});toast('Cleared')});
+})();
+
+})();
+</script>
+</body>
+</html>
